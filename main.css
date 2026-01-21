@@ -216,8 +216,8 @@ input[type=range]{vertical-align:middle}
 
 .planeta {
   position: fixed;
-  width: 100px;   /* Ajusta tamaño para celular */
-  height: 90px;
+  width: 15vw;       /* Tamaño relativo al ancho de la pantalla */
+  height: auto;      /* Mantiene la proporción de la imagen */
   pointer-events: none;
   z-index: 0;
 }
@@ -231,8 +231,15 @@ input[type=range]{vertical-align:middle}
 
 #planeta2 {
   top: 10%;
-  left: 60%;
+  left: 70%;
   animation: flotar2 25s linear infinite;
+}
+
+/* Opcional: ajustes específicos para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .planeta {
+    width: 20vw;  /* Aumenta tamaño en móviles muy pequeños */
+  }
 }
 
 #planeta3 {

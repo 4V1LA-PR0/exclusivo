@@ -166,30 +166,46 @@
 }
 
 
-  if (startBtn) {
-    startBtn.addEventListener("click", () => {
-      const name = nameInput.value.trim();
-      if (!name) return;
+const errorMessage = document.getElementById("errorMessage");
+const NOMBRES_PERMITIDOS = ["Anderlin", "anderlin", "ANDERLIN".toLowerCase()]; // agrega mayúscula y minúscula
 
-      const lines = nameHeart(name);
-      heartContent = "";
-      let i = 0, j = 0;
+startBtn.addEventListener("click", () => {
+  const name = nameInput.value.trim();
 
-      const interval = setInterval(() => {
-        if (i < lines.length) {
-          if (j === 0) heartContent += "\n";
-          if (j < lines[i].length) {
-            heartContent += lines[i][j++];
-          } else {
-            i++;
-            j = 0;
-          }
-        } else {
-          clearInterval(interval);
-        }
-      }, 60);
-    });
+  // Limpiar mensaje previo
+  errorMessage.textContent = "";
+
+  if (!name) {
+    errorMessage.textContent = "Escribe un nombre 💖";
+    return;
   }
+
+  // Validar con array
+  if (!NOMBRES_PERMITIDOS.includes(name)) {
+    errorMessage.textContent = "Nombre inválido ❌";
+    return;
+  }
+
+  // Aquí empieza tu animación del corazón
+  const lines = nameHeart(name);
+  heartContent = ""; // ✅ usar la variable global, no let local
+  let i = 0, j = 0;
+
+  const interval = setInterval(() => {
+    if (i < lines.length) {
+      if (j === 0) heartContent += "\n";
+      if (j < lines[i].length) {
+        heartContent += lines[i][j++];
+      } else {
+        i++;
+        j = 0;
+      }
+    } else {
+      clearInterval(interval);
+    }
+  }, 60);
+});
+
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
@@ -236,58 +252,45 @@ setInterval(() => {
 }, 6000);
 
 /* ================= MENSAJES PERSONALES ================= */
-let mensajesPersonales = [];
+/* ================= MENSAJES PERSONALES (FIJOS) ================= */
+const mensajesPersonales = [
+  "Para ti",
+  "Doña",
+  "extraordinaria",
+  "linda",
+  "Inteligente",
+  "Especial",
+  ":)",
+  "Unica",
+];
+
 let indiceMensaje = 0;
 
-// Abrir modal desde menú
-function abrirMensaje(){
-  document.getElementById("mensajeModal").style.display = "flex";
-  toggleMenu(); // Cierra el menú automáticamente
-}
-
-// Guardar mensajes
-function guardarMensaje(){
-  const txt = document.getElementById("mensajeInput").value.trim();
-  if(!txt){
-    alert("Escribe algo 💖");
-    return;
-  }
-
-  mensajesPersonales = txt
-    .split(",")
-    .map(f => f.trim())
-    .filter(f => f !== "");
-
-  indiceMensaje = 0;
-  alert("Mensaje guardado 💖");
-
-  cerrarMensaje(); // 👈 cerrar después de guardar
-}
-
-// Cerrar modal de mensajes
-function cerrarMensaje() {
-  document.getElementById("mensajeModal").style.display = "none";
-}
-  // Abrir modal para poner mensajes
 const canvasHeart = document.getElementById("stage");
 const fraseOverlay = document.getElementById("fraseOverlay");
 let lado = true;
 
-if(canvasHeart){
+if (canvasHeart) {
   canvasHeart.addEventListener("click", () => {
-    if(mensajesPersonales.length > 0){
-      fraseOverlay.textContent = mensajesPersonales[indiceMensaje];
-      indiceMensaje++;
-      if(indiceMensaje >= mensajesPersonales.length) indiceMensaje = 0;
+
+    fraseOverlay.textContent = mensajesPersonales[indiceMensaje];
+
+    indiceMensaje++;
+    if (indiceMensaje >= mensajesPersonales.length) {
+      indiceMensaje = 0;
     }
 
-    fraseOverlay.classList.remove("left","right");
-    fraseOverlay.classList.add("show", lado ? "left":"right");
+    fraseOverlay.classList.remove("left", "right");
+    fraseOverlay.classList.add("show", lado ? "left" : "right");
     lado = !lado;
 
-    setTimeout(()=> fraseOverlay.classList.remove("show"), 6000);
+    setTimeout(() => {
+      fraseOverlay.classList.remove("show");
+    }, 6000); // ⏱️ dura más para que se lea
   });
 }
+
+
 
 /* ================= MÚSICA DE FONDO ================= */
 function mostrarSelectorMusica() {
@@ -316,6 +319,37 @@ function filtrarMusica(){
     li.style.display = texto.includes(input) ? "block" : "none";
   });
 }
+
+const imgLeft = document.getElementById("imgLeft");
+const imgRight = document.getElementById("imgRight");
+
+const imagenes = [
+  [".png", "imagen2.png"],
+  ["imagen3.png", "imagen4.png"],
+];
+
+canvasHeart.addEventListener("click", () => {
+  fraseOverlay.textContent = mensajesPersonales[indiceMensaje];
+
+  // Cambiar las imágenes
+  const [left, right] = imagenes[indiceMensaje % imagenes.length];
+  imgLeft.src = left;
+  imgRight.src = right;
+
+  indiceMensaje++;
+  if (indiceMensaje >= mensajesPersonales.length) {
+    indiceMensaje = 0;
+  }
+
+  fraseOverlay.classList.remove("left", "right");
+  fraseOverlay.classList.add("show", lado ? "left" : "right");
+  lado = !lado;
+
+  setTimeout(() => {
+    fraseOverlay.classList.remove("show");
+  }, 6000);
+});
+
 
 
 

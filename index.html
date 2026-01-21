@@ -20,8 +20,6 @@
 <!-- MENÚ (SOLO UNO) -->
 <nav class="menu" id="menu" style="display:none;">
   <a href="#" onclick="mostrarSelectorMusica()">🎵 Música</a>
-  <a href="#" onclick="abrirMensaje()">💌 Poner mensaje</a>
-  <a href="#">📸 Foto</a>
 </nav>
 
 <!-- MODAL DE MÚSICA (OCULTO AL INICIO) -->
@@ -37,22 +35,8 @@
 />
 
 <ul id="listaMusica">
-  <li onclick="ponerMusica('musica/Spanish_Girl.mp3')">Spanish Girl</li>
-  <li onclick="ponerMusica('musica/Pideme_la_Luna.mp3')">Pídeme la Luna</li>
-  <li onclick="ponerMusica('musica/Querer_Querernos.mp3')">Querer Querernos</li>
-  <li onclick="ponerMusica('musica/Chachacha.mp3')">Chachachá</li>
-  <li onclick="ponerMusica('musica/Quimica_Mayor.mp3')">Química Mayor</li>
-  <li onclick="ponerMusica('musica/Its_Been_A_Long_Long_Time.mp3')">It's Been A Long Long Time</li>
-  <li onclick="ponerMusica('musica/BONSAI.mp3')">Bomsai</li>
-  <li onclick="ponerMusica('musica/amor_de_mis_amores.mp3')"> Amor, Amor de Mis Amores</li>
-  <li onclick="ponerMusica('musica/Die_With_A_Smile.mp3')">Die With A Smile</li>
-  <li onclick="ponerMusica('musica/Rosa_Pastel.mp3')">Rosa Pastel</li>
-  <li onclick="ponerMusica('musica/Piel_Canela.mp3')">Piel Canela</li>
-  <li onclick="ponerMusica('musica/Te_quiero_tanto.mp3')">Te quiero tanto</li>
-  <li onclick="ponerMusica('musica/I_Wanna_Be_Yours.mp3')">I Wanna Be Yours </li>
-  <li onclick="ponerMusica('musica/Alguien_como_Tú.mp3')">Alguien como Tú</li>
-  <li onclick="ponerMusica('musica/Sal_rosa.mp3')">Sal Rosa</li>
-  <li onclick="ponerMusica('musica/Leave_the_Door_Open.mp3')">Leave the Door Open</li>
+
+  <li onclick="ponerMusica('musica/Lover, You Shouldve Come Over.mp3')">Lover, You Shouldve Come Over</li>
 </ul>
 
 <button onclick="cerrarMusicaModal()">Cerrar</button>
@@ -88,27 +72,16 @@
     <!-- Sección corazón -->
     <section id="heartSection" class="hidden">
       <div id="uiTop">
-        <input id="nameInput" type="text" placeholder="Escribe un nombre.." />
-        <button id="startBtn">Crear</button>
-      </div>
+  <input id="nameInput" type="text" placeholder="Escribe un nombre.." />
+  <button id="startBtn">Crear</button>
+  <div id="errorMessage" style="color: red; margin-top: 5px;"></div>
+  <div id="heartDisplay" style="white-space: pre; font-family: monospace; margin-top: 10px;"></div>
+</div>
 
       <canvas id="stage" width="900" height="700" aria-label="Animación del corazón"></canvas>
       <div id="fraseOverlay"></div>
-   <!-- Modal de mensaje accesible desde el menú -->
-<div id="mensajeModal" style="display:none;">
-  <div class="mensajeBox">
-    <h2>Escribe tus frases</h2>
+   
 
-    <textarea
-      id="mensajeInput"
-      placeholder="Escribe tus frases separadas por comas..."></textarea>
-
-    <div class="mensajeBtns">
-      <button onclick="guardarMensaje()">Guardar</button>
-      <button onclick="cerrarMensaje()">Cerrar</button>
-    </div>
-  </div>
-</div>
 
       <div id="controls">
         <button id="resetBtn">Reiniciar</button>
@@ -124,11 +97,12 @@
   </div>
 
   <!-- Planetas -->
-  <img id="planeta1" class="planeta" src="pixel.png" alt="Planeta 1">
-  <img id="planeta2" class="planeta" src="satur.png" alt="Planeta 2">
+  <img id="planeta1" class="planeta" src="kirby.png" alt="Planeta 1">
+  <img id="planeta2" class="planeta" src="pochaco.png" alt="Planeta 2">
 
   <!-- JS -->
   <script src="main.js"></script>
 
 </body>
 </html>
+kirby
