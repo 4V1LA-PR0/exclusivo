@@ -320,35 +320,6 @@ function filtrarMusica(){
   });
 }
 
-const imgLeft = document.getElementById("imgLeft");
-const imgRight = document.getElementById("imgRight");
-
-const imagenes = [
-  [".png", "imagen2.png"],
-  ["imagen3.png", "imagen4.png"],
-];
-
-canvasHeart.addEventListener("click", () => {
-  fraseOverlay.textContent = mensajesPersonales[indiceMensaje];
-
-  // Cambiar las imágenes
-  const [left, right] = imagenes[indiceMensaje % imagenes.length];
-  imgLeft.src = left;
-  imgRight.src = right;
-
-  indiceMensaje++;
-  if (indiceMensaje >= mensajesPersonales.length) {
-    indiceMensaje = 0;
-  }
-
-  fraseOverlay.classList.remove("left", "right");
-  fraseOverlay.classList.add("show", lado ? "left" : "right");
-  lado = !lado;
-
-  setTimeout(() => {
-    fraseOverlay.classList.remove("show");
-  }, 6000);
-});
 
 
 
