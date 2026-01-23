@@ -218,15 +218,16 @@ startBtn.addEventListener("click", () => {
 })();
 
 /* ================= MENÚ HAMBURGUESA ================= */
-function toggleMenu() {
-  const menu = document.getElementById("menu");
-  const btn = document.querySelector(".menu-btn");
-  if (!menu || !btn) return;
+const menuBtn = document.querySelector('.menu-btn');
+const menu = document.querySelector('.menu');
 
-  const open = menu.style.display === "flex";
-  menu.style.display = open ? "none" : "flex";
-  btn.classList.toggle("active");
-}
+menuBtn.addEventListener('click', () => {
+  menu.style.display = 'flex';
+  const rect = menuBtn.getBoundingClientRect();
+  menu.style.top = rect.bottom + 'px'; // debajo del botón
+  menu.style.left = rect.left + 'px';  // mismo lado que el botón
+});
+
 
 /* ================= COMETAS ================= */
 const cometas = Array.from(document.querySelectorAll(".cometa"));
