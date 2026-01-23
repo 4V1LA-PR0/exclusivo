@@ -222,10 +222,16 @@ const menuBtn = document.querySelector('.menu-btn');
 const menu = document.querySelector('.menu');
 
 menuBtn.addEventListener('click', () => {
-  menu.style.display = 'flex';
-  const rect = menuBtn.getBoundingClientRect();
-  menu.style.top = rect.bottom + 'px'; // debajo del botón
-  menu.style.left = rect.left + 'px';  // mismo lado que el botón
+  // Si el menú está visible, lo ocultamos
+  if (menu.style.display === 'flex') {
+    menu.style.display = 'none';
+  } else {
+    // Si no, lo mostramos y lo posicionamos
+    menu.style.display = 'flex';
+    const rect = menuBtn.getBoundingClientRect();
+    menu.style.top = rect.bottom + 'px'; // debajo del botón
+    menu.style.left = rect.left + 'px';  // mismo lado que el botón
+  }
 });
 
 
@@ -253,16 +259,17 @@ setInterval(() => {
 }, 6000);
 
 /* ================= MENSAJES PERSONALES ================= */
-/* ================= MENSAJES PERSONALES (FIJOS) ================= */
 const mensajesPersonales = [
-  "Para ti",
+  "Para usted",
   "Doña",
-  "extraordinaria",
-  "linda",
+  "Maravillosa",
+  "linda🌸",
   "Inteligente",
   "Especial",
   ":)",
   "Unica",
+  "Encantadora",
+  "Valiosa",
 ];
 
 let indiceMensaje = 0;

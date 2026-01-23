@@ -137,13 +137,15 @@ button:active{
 }
 
 /* Controls */
-#controls{
-  margin-top:10px;
-  color:#ddd;
-  display:flex;
-  gap:12px;
-  align-items:center
+#controls {
+  margin-top: 10px;
+  color: #ddd;
+  display: flex;
+  gap: 12px;
+  align-items: center;      /* Centra verticalmente */
+  justify-content: center;  /* Centra horizontalmente */
 }
+
 
 label{
   font-size:13px}
